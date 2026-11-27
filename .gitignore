@@ -23,3 +23,7 @@ local.properties
 /*/release/
 /*/src/main/resources/META-INF/yukihookapi_init
 /*/src/main/assets/xposed_init
+
+# 本地成品 APK：统一放工作区 成品文件/，不入库、不推送
+/成品文件/
+*/成品文件/
