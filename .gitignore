@@ -43,3 +43,9 @@ local.properties
 *.keystore
 *.jks
 *.log
+
+# 本机独立签名密钥、DPAPI 密码文件和签名说明，不推送
+/signing/
+*.p12
+*.pfx
+*.dpapi
