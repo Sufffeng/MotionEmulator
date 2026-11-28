@@ -38,8 +38,14 @@ Crunch 替换为提交 `2955c4dff387c1b84596e7b2895808156724efde`。
 新环境需要先恢复这些依赖；本次验证不代表全新机器能够直接在线解析全部依赖。
 
 产物位于 `app/build/outputs/apk/release/`。通用包为 `app-universal-release-unsigned.apk`，
-当前没有 release 签名配置。复制为 `成品文件/MotionEmulator-v1.2.2-unsigned.apk` 并比对 SHA-256；
-安装或正式发布前需要合法签名。APK、Agent 指令、密钥和本地构建记录均已被 Git 忽略。变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+Gradle 默认不配置 release 签名。签名顺序为 Android SDK `zipalign` 对齐、`apksigner sign` 使用长期保留的项目密钥签名，
+再执行 `apksigner verify --verbose --print-certs` 并复核对齐。
+
+2026-11-28 的本机通用包已使用本 fork 独立的 RSA 3072 证书签名，可安装文件为
+`成品文件/MotionEmulator-v1.2.2.apk`，v2/v3 签名、证书、对齐和版本校验均通过；
+未签名原始包以 `-unsigned` 后缀保留。不同证书的版本无法直接覆盖升级，后续更新应始终使用同一项目密钥。
+签名私密材料保存在已忽略的本机 `signing/` 目录，不随源码分发，本次没有创建新的正式版本。
+APK、Agent 指令、密钥和本地构建记录均被 Git 忽略。变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 地图 Key 使用非空占位值可通过编译，但地图与 POI 功能不可用；自更新功能也需要真实可用的服务配置。
 

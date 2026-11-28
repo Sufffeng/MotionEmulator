@@ -42,11 +42,21 @@ A clean machine needs these dependencies restored; this verification
 does not establish that a fresh online dependency resolution works.
 
 Outputs are in `app/build/outputs/apk/release/`. The universal APK is
-`app-universal-release-unsigned.apk`; this project has no release signing
-configuration. Copy it to `成品文件/MotionEmulator-v1.2.2-unsigned.apk`
-and compare SHA-256 hashes. A valid signing key is required before
-installation or publication. APKs, Agent instructions, keys and local
-build records are ignored by Git. See [CHANGELOG.md](CHANGELOG.md).
+`app-universal-release-unsigned.apk`; Gradle has no release signing
+configuration. Align it with the Android SDK `zipalign` tool, sign it
+with a persistent project key using `apksigner sign`, then run
+`apksigner verify --verbose --print-certs` and check alignment again.
+
+The local build on November 28, 2026 was signed with this fork's own
+RSA 3072 certificate. The installable universal APK is
+`成品文件/MotionEmulator-v1.2.2.apk`; its v2/v3 signatures, certificate,
+alignment and version were verified. The unsigned original is retained
+with an `-unsigned` suffix. This certificate cannot update an app signed
+with a different key. Keep the same project key for future updates.
+Private signing material stays in the ignored local `signing/` directory;
+this does not add a signing key to the repository or publish a new release.
+APKs, Agent instructions and local build records are also ignored.
+See [CHANGELOG.md](CHANGELOG.md).
 
 This app contains sdk from Amap and Google Maps, thus **api keys** are
 required. Non-empty placeholders allow compilation but do not enable
