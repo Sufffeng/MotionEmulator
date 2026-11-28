@@ -4,6 +4,10 @@
 
 [English Version](README.md) | 中文文档
 
+| 版本 | versionCode | Android |
+| :-- | :-- | :-- |
+| 1.2.2 | 24 | minSdk 24 / targetSdk 34 / compileSdk 34 |
+
 Motion Emulator是个模拟连续定位和传感器变化的应用平台。
 它支持多种方式，如Xposed和开发者选项。
 
@@ -19,8 +23,25 @@ Motion Emulator是个模拟连续定位和传感器变化的应用平台。
 
 ## 构建指南
 
-如果你是开发者，请使用最新的Android Studio金丝雀版（当前是Hedgehog | 2023.1.1 Canary 15）构建和维护这个项目，
-因为这个项目十分的激进
+当前项目使用 Gradle Wrapper 8.6、Android Gradle Plugin 8.4.0-alpha13 和 Kotlin 1.9.21。
+Gradle 使用 JDK 17，本机 JDK 25 无法完成该构建。2026-11-28 已在 Windows、Android SDK 34 环境验证 release 构建通过。
+
+在 PowerShell 将 `JAVA_HOME` 设置为自己的 JDK 17 路径，再执行：
+
+```powershell
+.\gradlew.bat :app:assembleRelease --console=plain
+```
+
+中文项目路径在本机通过用户 Gradle 配置 `android.overridePathCheck=true` 处理。
+本机另有依赖恢复：`com.zhufucdev.me:stub:1.1.3` 由 MotionEmulatorSdk 源码构建并安装到 Maven Local，
+Crunch 替换为提交 `2955c4dff387c1b84596e7b2895808156724efde`。
+新环境需要先恢复这些依赖；本次验证不代表全新机器能够直接在线解析全部依赖。
+
+产物位于 `app/build/outputs/apk/release/`。通用包为 `app-universal-release-unsigned.apk`，
+当前没有 release 签名配置。复制为 `成品文件/MotionEmulator-v1.2.2-unsigned.apk` 并比对 SHA-256；
+安装或正式发布前需要合法签名。APK、Agent 指令、密钥和本地构建记录均已被 Git 忽略。变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+地图 Key 使用非空占位值可通过编译，但地图与 POI 功能不可用；自更新功能也需要真实可用的服务配置。
 
 项目使用了高德地图和Google Maps的API，你得申请些自己的，网址在[这儿](https://console.amap.com/dev/key/app)和
 [这儿](https://developers.google.com/maps/documentation/android-sdk/start)

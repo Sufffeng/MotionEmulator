@@ -31,3 +31,15 @@ local.properties
 # 仓库只收录源码与 README；以下内容保留在本地，不进仓库
 /.idea/
 /AGENTS.md
+
+# 本地 Agent 指令与任务记录，不推送
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd].*
+/docs/
+# 安装包、签名凭据与构建日志只留本地
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+*.log
